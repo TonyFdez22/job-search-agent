@@ -1,0 +1,11 @@
+# LaTeX build files (PDFs are kept on purpose)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local Claude Code settings
+.claude/settings.local.json

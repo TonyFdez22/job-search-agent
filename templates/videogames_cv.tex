@@ -1,0 +1,71 @@
+% CV template - video games profile. Compile with: lualatex videogames_cv.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={[Full Name] - CV}, pdfauthor={[Full Name]}}
+\definecolor{accent}{HTML}{1A1A1A}
+% fi/ff ligatures are disabled so ATS parsers read "profit", not "prot".
+\setmainfont{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures={NoCommon,TeX}]
+\newfontfamily\capsfont{lmromancaps10-regular.otf}[FakeBold=2]
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \emergencystretch=3em
+\linespread{0.93}
+
+\newcommand{\cvsection}[1]{\par\vspace{0.9ex}{\capsfont\large\color{accent}#1}\par
+  \vspace{-1.5ex}\rule{\textwidth}{0.8pt}\par\vspace{0.2ex}}
+\newcommand{\entry}[3]{\par\vspace{2pt}\textbf{#1}\hfill\textbf{#3}\par\textit{#2}\par}
+\newenvironment{bullets}{\begin{list}{\textbullet}{%
+  \setlength{\leftmargin}{1.2em}\setlength{\labelwidth}{0.8em}\setlength{\labelsep}{0.4em}%
+  \setlength{\topsep}{1pt}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}}{\end{list}}
+
+\begin{document}
+
+\begin{center}
+  {\capsfont\Huge [Full Name]}\\[4pt]
+  % TAILOR: job title
+  {\large [Job Title]}\\[4pt]
+  [City, Country] \ \textbar\ [Phone] \ \textbar\ \href{mailto:name@example.com}{name@example.com}\\[1pt]
+  \href{https://www.linkedin.com/in/your-profile}{linkedin.com/in/your-profile}
+  \ \textbar\ \href{https://example.com}{Portfolio: example.com}
+\end{center}
+\vspace{-1.5ex}
+
+\cvsection{Summary}
+% TAILOR: summary
+[Two or three lines: who you are, your strongest result and what you offer for this role.]
+
+\cvsection{Technical Skills}
+% TAILOR: order
+\textbf{Languages \& Engines:} [Skills]\par
+\textbf{Tools \& Systems:} [Skills]\par
+\textbf{Art \& Design:} [Skills]\par
+\textbf{Practices:} [Skills]
+
+\cvsection{Game Projects}
+\entry{\href{https://example.com}{[Project] ([Engine])} \textbar\ [Role]}{[Studio] \textbar\ [Project type]}{[Start] -- [End]}
+\begin{bullets}
+  \item {[What you built, how, and the measurable result.]}
+  \item {[Second achievement.]}
+\end{bullets}
+
+\cvsection{Experience}
+\entry{[Job Title]}{[Company]}{[Start] -- [End]}
+\begin{bullets}
+  \item {[Achievement or responsibility.]}
+\end{bullets}
+
+\cvsection{Education}
+\entry{[Degree]}{[Institution]}{[Start] -- [End]}
+\begin{bullets}
+  \item {[Relevant detail.]}
+\end{bullets}
+
+\cvsection{Languages}
+[Language]: [Level] \quad\textbar\quad [Language]: [Level]
+\end{document}

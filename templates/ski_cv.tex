@@ -1,0 +1,94 @@
+% CV template - ski season profile. Compile twice with: lualatex ski_cv.tex
+% Place a square profile-photo.png next to this file; without it, a plain circle is drawn.
+\documentclass[a4paper,10pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0pt]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={[Full Name] - CV}, pdfauthor={[Full Name]}}
+\IfFontExistsTF{Segoe UI}
+  {\setmainfont{Segoe UI}[BoldFont=Segoe UI Semibold, Ligatures={NoCommon,TeX}]}
+  {\setmainfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf, ItalicFont=lmsans10-oblique.otf, Ligatures={NoCommon,TeX}]}
+
+\definecolor{navy}{HTML}{14304F}
+\definecolor{ice}{HTML}{E9F1F8}
+\definecolor{sky}{HTML}{2F75B5}
+\definecolor{ink}{HTML}{26323D}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\color{ink}
+
+\newcommand{\mainsection}[1]{\par\vspace{8pt}{\fontsize{11.5}{13}\selectfont\bfseries\color{navy}#1}\par
+  \vspace{-5pt}{\color{sky}\rule{\linewidth}{0.9pt}}\par\vspace{1pt}}
+\newcommand{\sidesection}[1]{\par\vspace{10pt}{\fontsize{10}{12}\selectfont\bfseries\color{navy}#1}\par\vspace{2pt}}
+\newcommand{\job}[3]{\par\vspace{4pt}{\bfseries\color{navy}#1}\hfill{\color{sky}#3}\par{\color{sky}#2}\par}
+\newenvironment{bullets}{\begin{list}{\textcolor{sky}{\textbullet}}{%
+  \setlength{\leftmargin}{1.1em}\setlength{\labelwidth}{0.7em}\setlength{\labelsep}{0.4em}%
+  \setlength{\topsep}{1pt}\setlength{\itemsep}{0.5pt}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}}{\end{list}}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-4.1cm]current page.north east);
+  % Mountain skyline along the bottom of the header
+  \fill[sky!55!navy] ([yshift=-4.1cm]current page.north west) -- ++(7.2,0) -- ++(2.4,0.9) -- ++(1.5,-0.5) -- ++(2.6,1.2) -- ++(2.1,-0.8) -- ++(1.6,0.6) -- ([yshift=-3.3cm]current page.north east) -- ([yshift=-4.1cm]current page.north east) -- cycle;
+  \fill[ice] ([yshift=-4.1cm]current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+  \begin{scope}
+    \clip ([xshift=3.15cm,yshift=-3.05cm]current page.north west) circle (1.85cm);
+    \node at ([xshift=3.15cm,yshift=-3.05cm]current page.north west) {\IfFileExists{profile-photo.png}{\includegraphics[width=3.75cm]{profile-photo.png}}{\textcolor{ice}{\rule{3.75cm}{3.75cm}}}};
+  \end{scope}
+  \draw[white, line width=2.5pt] ([xshift=3.15cm,yshift=-3.05cm]current page.north west) circle (1.87cm);
+  \node[anchor=north west, text=white, align=left, inner sep=0pt] at ([xshift=7cm,yshift=-0.85cm]current page.north west)
+    {{\fontsize{23}{26}\selectfont\bfseries [Full Name]}\\[5pt]
+     % TAILOR: job title
+     {\fontsize{12.5}{15}\selectfont [Job Title]}};
+
+  % Main column is written first so that ATS parsers read it in order
+  \node[anchor=north west, inner sep=0pt] at ([xshift=7cm,yshift=-4.35cm]current page.north west) {%
+  \begin{minipage}[t]{13.1cm}\raggedright\fontsize{9.3}{11.9}\selectfont\color{ink}
+    \mainsection{Profile}
+    % TAILOR: profile
+    [Four to six lines: attitude, relevant experience, languages and why a season in the mountains.]
+
+    \mainsection{Restaurant, Service \& Customer Care}
+    \job{[Job Title]}{[Company], [City]}{[Dates]}
+    \begin{bullets}
+      \item {[Task or achievement.]}
+      \item {[Task or achievement.]}
+    \end{bullets}
+
+    \mainsection{Leadership, Events \& Teamwork}
+    \job{[Role]}{[Organisation]}{[Dates]}
+    \begin{bullets}
+      \item {[Task or achievement.]}
+    \end{bullets}
+
+    \mainsection{Other Experience}
+    \job{[Job Title]}{[Company], [City]}{[Dates]}
+    \begin{bullets}
+      \item {[Task or achievement.]}
+    \end{bullets}
+  \end{minipage}};
+
+  \node[anchor=north west, inner sep=0pt] at ([xshift=0.75cm,yshift=-5.15cm]current page.north west) {%
+  \begin{minipage}[t]{5cm}\raggedright\fontsize{9.3}{13}\selectfont\color{ink}
+    \sidesection{Contact}
+    [City, Country]\par [Phone]\par \href{mailto:name@example.com}{name@example.com}\par [Passport or work permit]
+    \sidesection{Availability}
+    [Start date]\par [Length of season]\par [Accommodation needs]
+    \sidesection{Languages}
+    \textbf{[Language]:} [Level]\par \textbf{[Language]:} [Level]
+    \sidesection{Snow}
+    [Ski or snowboard level]
+    \sidesection{Certificates}
+    [Certificate]\par [Certificate]
+    \sidesection{Skills}
+    [Skill]\par [Skill]\par [Skill]
+    \sidesection{Education}
+    \textbf{[Degree]}\par [Institution]\par [Dates]
+    \sidesection{Interests}
+    [Interest]\par [Interest]
+  \end{minipage}};
+\end{tikzpicture}
+\end{document}
