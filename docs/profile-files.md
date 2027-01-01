@@ -14,6 +14,8 @@ The skills depend on the headings and tables below, so keep their names.
 # Format of `scoring.md`
 
 The criteria and weights are an example: agree them with the user. The weights must add up to 100%.
+"Minimum fit" is optional: without it, offers that fit badly are kept with a low score. Someone who is
+changing careers may prefer a lower minimum.
 
 ```markdown
 # Scoring: <kind of job>
@@ -28,6 +30,9 @@ Discard the offer, and say why, if any of these applies:
 - It is clearly above the user's level in `profile.md`.
 - The user cannot work there, because of the place, the work permit or where the company hires.
 - It requires a language the user does not speak.
+- It requires a qualification or certificate that the user does not have, and the user does not meet
+  any alternative that it accepts. If it is a short course that the user can take before starting, do
+  not discard it: mention it.
 - The stated pay is clearly below the minimum in `profile.md`, if there is one.
 
 If the offer does not state one of these details, do not discard it: mark it as "not stated" and
@@ -42,6 +47,9 @@ Rate each criterion from 0 to 100 and add them up using the weights.
 | Role | 25% | How close the daily work is to the target roles |
 | Salary | 20% | Pay compared with the cost of living where the job is based |
 | Offer reliability | 10% | Recent date, clear details, official source, no placement fees |
+
+## Minimum fit
+Discard the offer, whatever its total, if the chances of being hired are below 30.
 
 ## Missing information
 Never guess a missing figure. If the salary is not published, rate it 50, show "not stated" next to

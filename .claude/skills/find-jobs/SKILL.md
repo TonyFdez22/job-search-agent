@@ -18,9 +18,15 @@ Open the Notion database "Job Tracker" and read its fields and the offers it alr
 its link if the request includes it; otherwise search for it by name. If it cannot be opened,
 continue, and say that repeated offers could not be ruled out.
 
+Read **every** row through the saved view "Default view", not with SQL: Notion limits the number of
+SQL queries, and the limit is shared with other apps. Ask only for the fields needed. Each page has
+100 rows at most, so follow `next_cursor` until `has_more` is false. If the view does not exist, has
+filters or any page cannot be read, say in the report that repeated offers could not be ruled out.
+
 The tracker is also the memory of the search: it keeps the offers that were opened and rejected,
 with the status `Discarded`. Save the links of all its offers, whatever their status, in a
-temporary file outside the repository, one per line.
+temporary file outside the repository, one per line. Keep also the company, job title, place and
+status of each one, and list the folders in `applications/<profile>/`, to recognise repeated offers.
 
 ## 2. Search the sites
 - `active` and `new`: search them, following each site's notes. This includes every address
@@ -74,8 +80,12 @@ Never try to get around a block, a login or a captcha. Record the site as failed
 reason, and continue with the next one.
 
 ## 3. Check each offer
-- Skip offers already in the tracker: same link, or same company, job title and place. If the
-  same offer is on several sites, keep the employer's own page.
+- Skip offers that are already in the tracker, whatever their status, or in `applications/`: same
+  link, or same company, job title and place. Compare the meaning, not the exact words: the same job
+  may be in another language, on another site, or under the name of the company's group or brand.
+  The same job in a different place is a different offer.
+- If an offer in the tracker was published again with a new link, do not add another row: mention it
+  in the report. If the same offer is on several sites, keep the employer's own page.
 - Open every offer that was chosen and confirm that it is still open. Never use only the
   listing or a search result. Do not leave chosen offers unopened: there is no time limit, so
   "lack of time" is never a valid reason.
@@ -92,9 +102,18 @@ reason, and continue with the next one.
   prove it: a project only counts as experience with an engine if it was made with that engine.
 - Use only the text of the offer itself. Job sites also show general notices, similar offers
   and other vacancies of the same company: do not take them as part of the offer.
-- Apply the deal-breakers in `scoring.md`, then rate the rest with its criteria. Discard an offer
-  only for one of those deal-breakers, a note in `sources.md` or because it is closed. If it just
-  fits badly, keep it with its low score.
+- For a language the user does not speak, according to `profile.md`, always apply the same rule:
+  - Required: discard the offer. It counts as required if the text says so or if the details of the
+    job site do, such as "Language required: French".
+  - Only preferred or valued: keep the offer and mention it.
+  - Not stated, but the offer is written in that language: keep the offer, rate the chances of being
+    hired 50 at most and list the level needed as a question for the employer.
+- Apply the deal-breakers in `scoring.md`, then rate the rest with its criteria.
+- If `scoring.md` has a "Minimum fit" section and the offer is below it, discard the offer, whatever
+  its total. Give the rating and the main requirement that is not met as the reason, such as "low
+  fit, chances 15: asks for 3 years of experience".
+- Discard an offer only for one of those deal-breakers, the language rule, low fit, a note in
+  `sources.md` or because it is closed.
 - Calculate each total with a command, never by hand. Take the weights from `scoring.md`. For
   example, for ratings of 50, 85, 70 and 70 with weights of 35, 30, 25 and 10:
   `awk 'BEGIN{printf "%d\n", (50*35 + 85*30 + 70*25 + 70*10)/100 + 0.5}'`
@@ -106,12 +125,19 @@ Reply in the user's language:
 1. New offers, best first: score, job title, company, place, salary, accommodation if it
    applies, link, and one line on why it suits the user and what to watch out for.
 2. Offers discarded in this search, with the reason in a few words. Do not repeat the ones
-   discarded on other days.
+   discarded on other days. Then, in one line, the offers that were published again.
 3. How many sites were searched out of the total, and the ones that failed, with the real
    reason. Never give a reason that did not happen.
 4. Links to the `manual` sites.
 5. Suggested changes to `sources.md`, such as the status of a `new` site or a useful site that
    is not listed. Do not make them.
+6. On Mondays, or when the user asks: suggested changes to `scoring.md`, based on what the user
+   applies to and discards. For each profile, compare the ratings of the offers with the status
+   `Applied`, `Interview`, `Rejected` or `Ready to send` with those of the offers that the user
+   discarded. Leave out the notes that start with "Discarded automatically:" and the offers discarded
+   for a deal-breaker, because they do not show a preference. With fewer than 10 decisions in a
+   profile, or without a clear pattern, suggest nothing. Otherwise give the pattern, the offers that
+   show it and the new weights, which must add up to 100%. Do not make the changes.
 
 If there are no new offers, say so, together with the sites that were really searched.
 

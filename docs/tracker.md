@@ -23,6 +23,11 @@ To create it by hand, use these exact names, because the skills look for them.
 | `Applied on` | Date | |
 | `Notes` | Text | Ratings, warnings, questions and replies |
 
+## View
+The search reads the whole tracker through a table view called **Default view**. It must not have
+filters: the search cannot see the rows that it hides, and would add those offers again. To filter the
+offers, create other views.
+
 ## Status
 | Group | Options |
 |---|---|

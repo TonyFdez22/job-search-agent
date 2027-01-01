@@ -36,7 +36,8 @@ and hyphens. Read `docs/profile-files.md`: it has the files of a profile and the
 
 ## 4. Agree on the search criteria and sites
 - **`scoring.md`:** propose the target roles, deal-breakers and weights for each profile, starting from
-  the example in `docs/profile-files.md`. The weights must add up to 100%.
+  the example in `docs/profile-files.md`. The weights must add up to 100%. Ask also for the minimum
+  chances of being hired that an offer needs, or whether to keep the ones that fit badly.
 - **`sources.md`:** ask which job sites the user already uses, and suggest others that suit the kind of
   job and the places. Open each link before suggesting it, except LinkedIn and other sites known to
   forbid automated access: never open those, and suggest them as `manual`. Add only the ones the user
@@ -60,7 +61,8 @@ Show a summary of what will be written and wait for confirmation. Then:
 If Notion is connected, search for a database called "Job Tracker". If there is none, offer to
 create it as described in `docs/tracker.md`, with one `Profile` option for each profile in use. Ask
 where to put it. If a field or status cannot be created automatically, tell the user how to add it
-by hand. If there is one already, compare its fields and propose what is missing.
+by hand. If there is one already, compare its fields and propose what is missing. In both cases, check
+that it has a table view called "Default view" without filters. If not, offer to create it.
 
 ## 7. Finish
 - Set `Setup finished: yes` in `settings.md`.
